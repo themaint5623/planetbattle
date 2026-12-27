@@ -53,13 +53,13 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js?v=5c264e68da";
+      var loaderUrl = buildUrl + "/Web.loader.js?v=dca8944dac";
       var config = {
         arguments: [],
         cacheControl: function () { return "immutable"; },
-        dataUrl: buildUrl + "/Web.data.unityweb?v=5c264e68da",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=5c264e68da",
-        codeUrl: buildUrl + "/Web.wasm.unityweb?v=5c264e68da",
+        dataUrl: buildUrl + "/Web.data.unityweb?v=dca8944dac",
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=dca8944dac",
+        codeUrl: buildUrl + "/Web.wasm.unityweb?v=dca8944dac",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "PlanetBattle",
         productName: "Planet Battle TD",
@@ -94,10 +94,10 @@
 
         var meta = document.createElement('meta');
         meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes, viewport-fit=cover';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
+        canvas.className = "unity-mobile"; document.documentElement.style.background = document.body.style.background = "#07060c";
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:
