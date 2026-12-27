@@ -1,0 +1,22 @@
+# .github/workflows/pages.yml of themaint5623/planetbattle (as Dungeon Dive's): Pages by our own workflow, so that a hiccup on GitHub's side is tried
+# again instead of failing (and mailing). One deployment at a time; a newer push waits for the one under way. Kept here too (tools/pb/pages.yml).
+name: pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.c.outputs.page_url || steps.b.outputs.page_url || steps.a.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: . }
+      - { id: a, uses: actions/deploy-pages@v4, continue-on-error: true }
+      - { if: steps.a.outcome == 'failure', run: sleep 60 }
+      - { id: b, if: steps.a.outcome == 'failure', uses: actions/deploy-pages@v4, continue-on-error: true }
+      - { if: steps.b.outcome == 'failure', run: sleep 300 }
+      - { id: c, if: steps.b.outcome == 'failure', uses: actions/deploy-pages@v4 }
