@@ -53,13 +53,13 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js?v=300e84fba9";
+      var loaderUrl = buildUrl + "/Web.loader.js?v=66de06d9fc";
       var config = {
         arguments: [],
         cacheControl: function () { return "immutable"; },
-        dataUrl: buildUrl + "/Web.data.unityweb?v=300e84fba9",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=300e84fba9",
-        codeUrl: buildUrl + "/Web.wasm.unityweb?v=300e84fba9",
+        dataUrl: buildUrl + "/Web.data.unityweb?v=66de06d9fc",
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=66de06d9fc",
+        codeUrl: buildUrl + "/Web.wasm.unityweb?v=66de06d9fc",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "PlanetBattle",
         productName: "Planet Battle TD",
@@ -101,7 +101,7 @@
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:
-        config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 648 / Math.min(window.innerWidth, window.innerHeight)); // DD webres
+        config.devicePixelRatio = 648 / Math.min(window.innerWidth, window.innerHeight); // DD webres
 
 
       } else {
@@ -114,7 +114,7 @@
         window.ddFit = function () {
           var h = window.innerHeight, w = Math.min(window.innerWidth, Math.floor(h * 9 / 16)); h = Math.min(h, Math.floor(w * 16 / 9));
           canvas.style.cssText = "position:absolute;width:" + w + "px;height:" + h + "px;left:" + Math.floor((window.innerWidth - w) / 2) + "px;top:" + Math.floor((window.innerHeight - h) / 2) + "px";
-          var d = Math.min(window.devicePixelRatio || 1, 648 / w); config.devicePixelRatio = d; if (window.ddGame && ddGame.Module) ddGame.Module.devicePixelRatio = d;
+          var d = 648 / w; config.devicePixelRatio = d; if (window.ddGame && ddGame.Module) ddGame.Module.devicePixelRatio = d;
           key.style.display = document.fullscreenElement ? "none" : "block";
         };
         ddFit(); window.addEventListener("resize", ddFit); document.addEventListener("fullscreenchange", ddFit);
