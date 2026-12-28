@@ -54,13 +54,13 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js?v=7a03e175a8";
+      var loaderUrl = buildUrl + "/Web.loader.js?v=7653a7eb89";
       var config = {
         arguments: [],
         cacheControl: function () { return "immutable"; },
-        dataUrl: buildUrl + "/Web.data.unityweb?v=7a03e175a8",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=7a03e175a8",
-        codeUrl: buildUrl + "/Web.wasm.unityweb?v=7a03e175a8",
+        dataUrl: buildUrl + "/Web.data.unityweb?v=7653a7eb89",
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb?v=7653a7eb89",
+        codeUrl: buildUrl + "/Web.wasm.unityweb?v=7653a7eb89",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "PlanetBattle",
         productName: "Planet Battle TD",
@@ -102,7 +102,15 @@
 
         // To lower canvas resolution on mobile devices to gain some
         // performance, uncomment the following line:
-        config.devicePixelRatio = 648 / Math.min(window.innerWidth, window.innerHeight); // DD webres
+        window.pbFit = function () {
+          var box = document.querySelector("#unity-container"), W = Math.max(1, box.clientWidth), H = Math.max(1, box.clientHeight), w = W, h = H;
+          window.pbUpright = W > H * 0.8; if (window.pbUpright) { w = Math.min(W, Math.floor(H * 9 / 16)); }
+          canvas.style.cssText = window.pbUpright ? "position:absolute;top:0;height:100%;width:" + w + "px;left:" + Math.floor((W - w) / 2) + "px" : "";
+          var p = document.querySelector("#pb-safe"), c = p && !window.pbUpright ? getComputedStyle(p) : null, cut = c ? (parseFloat(c.paddingTop) || 0) + (parseFloat(c.paddingBottom) || 0) : 0;
+          var d = Math.max((648 + 0.5) / w, 1140.5 / Math.max(1, h - cut)); config.devicePixelRatio = d; if (window.ddGame && ddGame.Module) ddGame.Module.devicePixelRatio = d;
+        };
+        pbFit(); if (window.ResizeObserver) new ResizeObserver(pbFit).observe(document.querySelector("#unity-container"));
+        ["resize", "orientationchange", "pageshow"].forEach(function (e) { window.addEventListener(e, pbFit); }); // DD webres
 
 
       } else {
@@ -128,7 +136,7 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => { window.ddGame = unityInstance; if (window.ddFit) ddFit();
+              }).then((unityInstance) => { window.ddGame = unityInstance; if (window.ddFit) ddFit(); if (window.pbFit) pbFit();
                 document.querySelector("#unity-loading-bar").style.display = "none";
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   if (window.ddFit) document.querySelector("#unity-container").requestFullscreen(); else unityInstance.SetFullscreen(1);
